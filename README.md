@@ -5,6 +5,18 @@
 > Exploratory analysis of market-attention proxies and next-trading-day price and volume responses
 > 4-person team project · Year 2, Semester 2, 2025
 
+## 30-Second Summary
+
+| Question | Answer |
+|---|---|
+| Research problem | Whether news and search activity are associated with next-trading-day market responses |
+| My contribution | Joint collection and organization, final data consolidation, and main visualizations |
+| Evidence available | [Sanitized analysis Notebook](./notebooks/01_team_integrated_analysis.ipynb), data contract, and documented historical records |
+| Verified result | No numerical relationship has been independently recalculated from public inputs |
+| Interpretation boundary | Market-attention proxy only; neither investor psychology nor causality was measured |
+
+The approximately 0.03 and 0.56 correlations below are **historical, unverified records**, not demonstrated predictive performance.
+
 ## Project Overview
 
 This project explored whether changes in news volume and search activity were associated with next-trading-day stock-price and trading-volume responses. News counts and search volume were combined into an `issue_intensity` variable as an interpretive **market-attention proxy**.
