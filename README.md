@@ -2,6 +2,10 @@
 
 # News/Search Trends & Stock Market Response
 
+[Portfolio / 포트폴리오](https://jun5007.github.io/ko/) · [GitHub profile](https://github.com/jun5007)
+
+**Quick links / 빠른 탐색:** [Summary](#30-second-summary) · [Method](#methodology) · [My contribution](#my-contribution) · [Reproduction](#reproduction-status)
+
 > Exploratory analysis of market-attention proxies and next-trading-day price and volume responses
 > 4-person team project · Year 2, Semester 2, 2025
 
