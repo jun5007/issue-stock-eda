@@ -53,7 +53,7 @@ The original team document records 3,620 rows and 29 variables including:
 `거래량_log`, `next_trade_date`, `등락률_next`, and
 `거래량_log_next`.
 
-This is an unverified historical record, not a public dataset or a guaranteed
+A run on the private source data on 2026-12-27 produced the same shape. It is not a public dataset or a guaranteed
 schema.
 
 ## Rights and source constraints
