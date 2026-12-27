@@ -68,6 +68,18 @@ The user approved publication of the reviewed team code on 2026-07-29. Original 
 
 The original team documents and the public refactored Notebook describe the following workflow. The Notebook was statically checked, but the steps have not been independently verified end to end because the input data are not public.
 
+The public Notebook follows this flow:
+
+```mermaid
+flowchart LR
+  A["News counts and<br/>search volume"] --> C["Join by stock and date"]
+  B["Price, volume,<br/>investor flows"] --> C
+  C --> D["Compute issue intensity<br/>link next trading day"]
+  D --> E["Volatility and volume spikes<br/>K-Means"]
+  D --> F["Time series per stock"]
+  D --> G["Compare 3 trading days<br/>before and after events"]
+```
+
 ### Historical data processing
 
 1. Reshape stock-level wide-format data into long format using `date`, `종목`, and `변수`.
@@ -95,6 +107,8 @@ The original team documents and the public refactored Notebook describe the foll
 - **Correlation review:** Compare `이슈강도` with next-trading-day returns and trading volume, including stock-level differences.
 
 These methods applied techniques learned in class to a limited exploratory dataset. They do not constitute a new algorithm or a validated causal model.
+
+The public Notebook defines event days differently. Instead of picking the single highest day, it treats every day whose issue intensity exceeds the mean of the last 20 observations by more than two standard deviations as an event, and compares three trading days before and after. The Notebook does not contain code for the correlations listed below.
 
 ## My Contribution
 
@@ -148,6 +162,10 @@ The separate two-stock visualization candidate was not selected because its sour
 `STATICALLY_VALIDATED` · `CONDITIONAL_REPRODUCIBILITY` · `FULL_RUN_NOT_VERIFIED`
 
 Code inspection is available through the public Notebook. Original, derived, and sample data are not redistributed, so execution requires compatible data obtained under the relevant source conditions. The Notebook has zero stored outputs and has not been clean-run in this repository. In addition, `requirements.txt` lists package names without fixed versions. The historical values and clustering result therefore remain unverified.
+
+## License and Reuse
+
+No open-source license is assigned. The code is based on team work, so please ask before reusing it. Market, search, and news data remain subject to the terms of each source.
 
 ---
 
