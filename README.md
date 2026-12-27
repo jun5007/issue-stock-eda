@@ -177,3 +177,7 @@ No open-source license is assigned. The code is based on team work, so please as
 ---
 
 [Back to English Profile](https://github.com/jun5007) · [View English Portfolio](https://jun5007.github.io/)
+
+### Additional robustness checks / 추가 안정성 검사
+
+The moving-block bootstrap validates date-stock keys, block size and repetition count; residualization handles constant controls without an ill-conditioned fit. Synthetic tests check deterministic sampling and invalid data. Historical numerical results are unchanged, not independently recomputed here.

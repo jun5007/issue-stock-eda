@@ -173,3 +173,7 @@ python scripts/check_association.py               # Notebook 실행 후 상관 �
 ---
 
 [한국어 프로필로 돌아가기](https://github.com/jun5007/jun5007/blob/main/README.ko.md) · [한국어 포트폴리오 보기](https://jun5007.github.io/ko/)
+
+### 추가 안정성 검사
+
+블록 부트스트랩에서 날짜·종목 중복, 블록 길이와 반복 횟수를 검증하고 상수 통제 변수는 절편만 제거합니다. 합성 자료로 재현성과 비정상 입력을 검사합니다. 과거 실데이터 결과는 변경하거나 재측정하지 않았습니다.
