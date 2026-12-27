@@ -16,10 +16,19 @@ COLS = ["이슈강도", "거래량_log", "거래량_log_next", "등락률_next"]
 
 
 def residual(y, x):
-    return y - np.polyval(np.polyfit(x, y, 1), x)
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    centered = x - x.mean()
+    denominator = np.dot(centered, centered)
+    # Constant control variable: only the intercept is identifiable.
+    slope = np.dot(centered, y - y.mean()) / denominator if denominator > 0 else 0.0
+    return y - y.mean() - slope * centered
 
 
 def associations(df):
+    if len(df) < 2 or df[["종목", *COLS]].isna().any().any():
+        raise ValueError("At least two complete observations are required")
+    if not np.isfinite(df[COLS].to_numpy(dtype=float)).all():
+        raise ValueError("Non-finite observation")
     within = df[COLS] - df.groupby("종목")[COLS].transform("mean")
     issue, today, tomorrow, ret = (within[c] for c in COLS)
     return pd.Series({
@@ -34,7 +43,17 @@ def associations(df):
 
 def bootstrap(df, repeats=400, block=5, seed=42):
     """같은 날의 종목을 함께 묶고 연속한 5거래일 단위로 다시 뽑는다."""
-    days = [g for _, g in df.groupby("date")]
+    if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats < 1:
+        raise ValueError("repeats must be a positive integer")
+    if not isinstance(block, int) or isinstance(block, bool) or block < 1:
+        raise ValueError("block must be a positive integer")
+    frame = df.copy()
+    frame["date"] = pd.to_datetime(frame["date"], errors="raise")
+    if frame["date"].isna().any() or frame.duplicated(["date", "종목"]).any():
+        raise ValueError("Missing date or duplicate date-stock observation")
+    days = [g for _, g in frame.groupby("date", sort=True)]
+    if len(days) < block:
+        raise ValueError("Not enough trading days for the requested block")
     rng = np.random.default_rng(seed)
     rows = []
     for _ in range(repeats):
